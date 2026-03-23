@@ -1,0 +1,13 @@
+{
+  "thingsboardApiEndpoint": "https://indumetrix.com",
+  "thingsboardOAuth2CallbackUrlScheme": "com.senzary.bob.auth",
+  "thingsboardAndroidAppSecret": "7ea98bae61ab3c04af83e56e4d8f9a06ed895a05d85a7508707c265f0c191838",
+  "thingsboardIosAppSecret": "26f543fad9e46fb1f078c278e1dedde78842c72d60dbea8ceb347afa5cdc6894",
+  "androidApplicationId": "com.senzary.bob",
+  "androidApplicationName": "BoB Assistant",
+  "appLinksUrlHost": "indumetrix.com",
+  "appLinksUrlScheme": "https",
+  "webPathPrefix": "/api/noauth/qr",
+  "registrationRedirectUrlHost": "indumetrix.com",
+  "registrationRedirectUrlScheme": "https"
+}
