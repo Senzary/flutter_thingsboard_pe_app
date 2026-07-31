@@ -58,6 +58,12 @@
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_launcher_foreground" />
 
+        <!-- Must stay exported: it is the MAIN/LAUNCHER entry point (Android requires
+             exported="true" for launcher activities) and it also receives the OAuth2
+             registration redirect and the autoVerify'd App Links below. An android:permission
+             cannot be applied here because the system launcher and browsers would no longer
+             be able to start it. All intent handling is delegated to the Flutter router,
+             which authenticates before exposing any privileged screen. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
@@ -105,9 +111,18 @@
                     android:scheme="${appLinksUrlScheme}" />
             </intent-filter>
         </activity>
+        <!-- Must stay exported: this is the OAuth2 redirect receiver, so the external
+             browser / Custom Tab has to be able to deliver the callback URI. Guarding it
+             with android:permission would make that delivery impossible and break login.
+             It holds no state and immediately hands the URI to the pending Flutter
+             callback, so the exported surface is limited to that single hand-off.
+             noHistory/excludeFromRecents keep the callback URI - which carries the
+             authorization code - out of the back stack and the Recents snapshot. -->
         <activity
             android:name=".TbWebCallbackActivity"
-            android:exported="true">
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true">
             <intent-filter android:label="tb_web_auth">
                 <action android:name="android.intent.action.VIEW" />
 
